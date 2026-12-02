@@ -368,32 +368,140 @@ main:focus {
   outline: none;
 }
 
+/* ===== التخطيط: قائمة جانبية والبطاقات ===== */
+.content-wide {
+  max-width: 1160px;
+}
+
+.layout {
+  display: block;
+}
+
+@media only screen and (min-width: 1024px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr); /* في RTL: العمود الأول على اليمين */
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .myths .myth:first-child {
+    margin-top: 0;
+  }
+}
+
 /* ===== الفهرس ===== */
 .toc {
-  margin: 0 0 3rem;
-  padding: 1.5rem;
+  margin: 0 0 2rem;
+  padding: 1.25rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
 }
 
+@media only screen and (min-width: 1024px) {
+  .toc {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+  }
+}
+
 .toc-title {
-  margin: 0 0 1rem;
-  font-size: 1.25rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
 }
 
-.toc ol {
+.toc-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  text-align: right;
+  cursor: pointer;
+}
+
+.toc-toggle::after {
+  content: '';
+  width: 0.6em;
+  height: 0.6em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg); /* سهم للأسفل */
+  margin-inline-start: 0.5rem;
+  transition: transform 0.2s;
+}
+
+.toc-toggle[aria-expanded='true']::after {
+  transform: rotate(-135deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-toggle::after {
+    transition: none;
+  }
+}
+
+.toc-title:has(.toc-toggle) {
   margin: 0;
-  padding-inline-start: 1.75rem;
 }
 
-.toc li {
-  margin: 0.35rem 0;
-  padding-inline-start: 0.25rem;
+.toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
 }
 
-.toc a {
+.toc-title:has(.toc-toggle) + .toc-list {
+  margin-top: 0.75rem;
+}
+
+.toc-list li {
+  counter-increment: toc;
+}
+
+.toc-list a {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  color: var(--color-text);
+  font-size: 0.95rem;
   font-weight: 400;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.toc-list a::before {
+  content: counter(toc) '.';
+  flex: none;
+  min-width: 1.6em;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.toc-list a:hover {
+  background: var(--color-primary-tint);
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+.toc-list a[aria-current='true'] {
+  background: var(--color-primary-tint);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  box-shadow: inset -3px 0 0 var(--color-primary); /* شريط على اليمين في RTL */
 }
 
 /* ===== صفحات النص (بيان إمكانية الوصول و404) ===== */
@@ -488,6 +596,10 @@ main:focus {
   button:focus-visible,
   .myth:target {
     outline: 3px solid Highlight;
+  }
+
+  .toc-list a[aria-current='true'] {
+    outline: 2px solid Highlight;
   }
 }
 

@@ -18,6 +18,75 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('hashchange', focusHash);
   focusHash();
 
+  // الفهرس: قائمة جانبية ثابتة على الشاشات الواسعة، وقائمة قابلة للطي على الجوال
+  const toc = document.querySelector('.toc');
+  if (toc) {
+    const heading = toc.querySelector('.toc-title');
+    const list = toc.querySelector('.toc-list');
+    const label = heading.textContent;
+    const wide = window.matchMedia('(min-width: 1024px)');
+
+    const setup = () => {
+      if (wide.matches) {
+        heading.textContent = label;
+        list.hidden = false;
+        return;
+      }
+      if (heading.querySelector('button')) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'toc-toggle';
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-controls', 'toc-list');
+      button.textContent = label;
+      heading.textContent = '';
+      heading.appendChild(button);
+      list.hidden = true;
+      button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!open));
+        list.hidden = open;
+      });
+    };
+    setup();
+    wide.addEventListener('change', setup);
+
+    // على الجوال: إغلاق القائمة بعد اختيار خرافة
+    list.addEventListener('click', (e) => {
+      const button = heading.querySelector('button');
+      if (e.target.closest('a') && button) {
+        button.setAttribute('aria-expanded', 'false');
+        list.hidden = true;
+      }
+    });
+
+    // تمييز الخرافة الظاهرة حاليًا في القائمة
+    if ('IntersectionObserver' in window) {
+      const links = new Map([...list.querySelectorAll('a')].map((a) => [a.hash.slice(1), a]));
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            links.forEach((a) => a.removeAttribute('aria-current'));
+            const link = links.get(entry.target.id);
+            if (!link) return;
+            link.setAttribute('aria-current', 'true');
+            if (wide.matches) {
+              // تمرير القائمة نفسها فقط، دون تحريك الصفحة
+              const box = toc.getBoundingClientRect();
+              const item = link.getBoundingClientRect();
+              if (item.top < box.top || item.bottom > box.bottom) {
+                toc.scrollTop += item.top - box.top - box.height / 2;
+              }
+            }
+          });
+        },
+        { rootMargin: '-30% 0px -60% 0px' }
+      );
+      document.querySelectorAll('.myth').forEach((m) => observer.observe(m));
+    }
+  }
+
   // زر «نسخ رابط الخرافة» في كل بطاقة (يظهر فقط إن كان المتصفح يدعم النسخ)
   if (!navigator.clipboard) return;
   document.querySelectorAll('.myth').forEach((myth) => {

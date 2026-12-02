@@ -48,21 +48,31 @@
     {% include "header.njk" %}
 
     <main id="main-content" tabindex="-1">
+      {% if stamp %}
+      <div class="content content-wide">
+        <div class="hero">
+          <h1>{{ title }}</h1>
+          <p class="stamp">{{ stamp }}</p>
+        </div>
+
+        <div class="layout">
+          <!-- toc -->
+          <div class="myths">
+            {{ content | safe }}
+
+            {% if phrase %}<p class="phrase">{{ phrase }}</p>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% else %}
       <div class="content">
         <div class="hero">
           <h1>{{ title }}</h1>
-          {% if stamp %}
-          <p class="stamp">{{ stamp }}</p>
-          {% endif %}
         </div>
-        {% if stamp %}
-        <!-- toc -->
-        {% endif %}
 
         {{ content | safe }}
-
-        {% if phrase %}<p class="phrase">{{ phrase }}</p>{% endif %}
       </div>
+      {% endif %}
     </main>
 
     {% include "footer.njk" %}

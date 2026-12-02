@@ -115,16 +115,16 @@ module.exports = function (config) {
     // فهرس الخرافات
     if (html.includes('<!-- toc -->')) {
       const items = extractMyths(html)
-        .map((m) => `<li><a href="#${m.id}">${m.title}</a></li>`)
+        .map((m) => `<li><a href="#${m.id}"><span class="toc-text">${m.title}</span></a></li>`)
         .join('\n          ');
       html = html.replace(
         '<!-- toc -->',
         `<nav class="toc" aria-labelledby="toc-title">
-        <h2 id="toc-title" class="toc-title">قائمة الخرافات</h2>
-        <ol>
-          ${items}
-        </ol>
-      </nav>`
+            <h2 id="toc-title" class="toc-title">قائمة الخرافات</h2>
+            <ol class="toc-list" id="toc-list" role="list">
+              ${items}
+            </ol>
+          </nav>`
       );
     }
 
