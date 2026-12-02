@@ -34,7 +34,7 @@ function structuredData(myths, date) {
         url,
         mainEntityOfPage: url,
         inLanguage: 'ar',
-        image: `${site.url}/images/og-image-ar.png`,
+        image: `${site.url}/images/og-image.png`,
         dateModified: date,
         author: { '@type': 'Person', name: site.author.name, alternateName: site.author.nameEn, url: site.author.url },
         translator: { '@id': publisher['@id'] },
