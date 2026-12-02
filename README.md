@@ -1,9 +1,21 @@
-[![Netlify Status](https://api.netlify.com/api/v1/badges/1cd28212-e9ec-4e83-a90c-4c5b5b7b5e61/deploy-status)](https://app.netlify.com/sites/a11ymyths/deploys)
+# خرافات إمكانية الوصول
 
-# Accessibility Myths
+نسخة عربية من مشروع [Accessibility Myths](https://github.com/sergeicodes/a11ymyths) الذي يفنّد أشهر الخرافات حول إمكانية الوصول الرقمي.
 
-A small project debunking common accessibility myths. [Look at them](https://a11ymyths.com/).
+الموقع: https://a11ymyths.uxwritingar.com
 
-## Contributing
+## المصدر والرخصة
 
-Do you have an accessibility myth in mind not listed here? Nice, [just make an issue](https://github.com/sergeicodes/a11ymyths/issues/new).
+- المشروع الأصلي من إعداد [سيرجي كريجر](https://www.sergeikriger.com/)، ومنشور برخصة MIT. نص الرخصة الأصلي محفوظ في [LICENSE.md](LICENSE.md).
+- الترجمة والتعريب وتهيئة الموقع للعربية فقط: [UX Writing بالعربية](https://uxwritingar.com).
+
+## التشغيل محليًا
+
+```bash
+npm install
+npm start
+```
+
+## النشر
+
+يُبنى الموقع بأداة Eleventy ويُنشر تلقائيًا على GitHub Pages عند كل دفع إلى الفرع `main` (انظر `.github/workflows/deploy.yml`).
