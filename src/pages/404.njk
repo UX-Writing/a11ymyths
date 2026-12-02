@@ -1,39 +1,12 @@
 ---
 title: الصفحة غير موجودة
+pageTitle: الصفحة غير موجودة
 permalink: 404.html
+layout: page.njk
+eleventyExcludeFromCollections: true
 ---
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8"/>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>{{ title }}</title>
-    <link rel="stylesheet" href="/styles/styles.css"/>
-    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico"/>
-    <style>
-      body,
-      html {
-        height: 100%;
-      }
-
-      body {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: 1.9rem;
-      }
-    </style>
-  </head>
-  <body>
-    <main class="content">
-      <h1>{{ title }}</h1>
-      <p>ارجع إلى <a href="/">الصفحة الرئيسية</a>.</p>
-    </main>
-  </body>
-</html>
+<div class="prose not-found">
+  <p>ربما تغيّر رابط الصفحة أو كُتب بطريقة غير صحيحة.</p>
+  <p><a class="button" href="/">العودة إلى خرافات إمكانية الوصول</a></p>
+</div>

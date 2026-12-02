@@ -62,6 +62,9 @@ module.exports = function (config) {
   // رقم إصدار يتغيّر مع كل بناء حتى لا يعرض المتصفح ملفات قديمة محفوظة
   config.addGlobalData('buildVersion', () => Date.now().toString(36));
 
+  config.addFilter('arDate', (d) =>
+    new Date(d).toLocaleDateString('ar-OM-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' })
+  );
   config.addFilter('isoDate', (d) => new Date(d).toISOString().slice(0, 10));
 
   config.addTransform('structured-data', function (content) {
@@ -97,22 +100,67 @@ module.exports = function (config) {
   config.addPassthroughCopy('src/images');
   config.addPassthroughCopy('src/favicons');
   config.addPassthroughCopy('src/scripts');
+  config.addPassthroughCopy('src/fonts');
 
   config.addPassthroughCopy({ 'src/CNAME': 'CNAME' });
 
-  // كل رابط يفتح في نافذة جديدة: نُظهر أيقونة ونُعلم قارئ الشاشة بذلك، ونضيف rel="noopener"
-  config.addTransform('new-window-links', function (content) {
+  // تحسينات إمكانية الوصول على الصفحات المبنية:
+  // 1) الروابط الخارجية تُعلَّم بأنها بالإنجليزية (hreflang + نص ظاهر)
+  // 2) المصطلحات الإنجليزية داخل النص العربي تُعلَّم بـ lang="en" ليقرأها قارئ الشاشة بالصوت الصحيح
+  // 3) فهرس الخرافات يُولَّد من العناوين
+  config.addTransform('a11y-enhancements', function (content) {
     if (!(this.page.outputPath || '').endsWith('.html')) return content;
-    return content.replace(/<a\b([^>]*\btarget="_blank"[^>]*)>([\s\S]*?)<\/a\s*>/g, (match, attrs, inner) => {
-      if (inner.includes('new-window-icon')) return match;
-      const rel = /\brel=/.test(attrs) ? attrs : `${attrs} rel="noopener"`;
-      const trimmed = inner.replace(/\s+$/, '');
-      return (
-        `<a${rel}>${trimmed}` +
-        '<span class="new-window-icon" aria-hidden="true">↖</span>' +
-        '<span class="visually-hidden"> (يفتح في نافذة جديدة)</span></a>'
+
+    let html = content;
+    // فهرس الخرافات
+    if (html.includes('<!-- toc -->')) {
+      const items = extractMyths(html)
+        .map((m) => `<li><a href="#${m.id}">${m.title}</a></li>`)
+        .join('\n          ');
+      html = html.replace(
+        '<!-- toc -->',
+        `<nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title" class="toc-title">قائمة الخرافات</h2>
+        <ol>
+          ${items}
+        </ol>
+      </nav>`
       );
-    });
+    }
+
+    // داخل المحتوى الرئيسي فقط، فروابط التذييل معروفة ولا تحتاج تنبيهًا
+    html = html.replace(/<main\b[\s\S]*?<\/main>/, (main) => main.replace(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/g, (match, attrs, inner) => {
+      const href = (attrs.match(/href="([^"]+)"/) || [])[1] || '';
+      if (!/^https?:\/\//.test(href) || /uxwritingar\.com/.test(href) || /hreflang=/.test(attrs)) return match;
+      return `<a${attrs} hreflang="en">${inner.replace(/\s+$/, '')} <span class="link-lang" lang="ar" dir="rtl">(بالإنجليزية)</span></a>`;
+    }));
+
+    // لفّ الكلمات اللاتينية في النصوص (خارج الوسوم، وخارج ما هو معلَّم بالإنجليزية أصلًا، وخارج head وscript)
+    const bodyStart = html.indexOf('<body');
+    const head = html.slice(0, bodyStart);
+    const parts = html.slice(bodyStart).split(/(<[^>]+>)/);
+    const stack = [];
+    let skip = 0;
+    for (let i = 0; i < parts.length; i++) {
+      const part = parts[i];
+      if (part.startsWith('<')) {
+        const open = part.match(/^<([a-zA-Z0-9]+)\b/);
+        const close = part.match(/^<\/([a-zA-Z0-9]+)/);
+        if (open && !/\/>$/.test(part) && !/^(img|br|hr|meta|link|input)$/i.test(open[1])) {
+          const marks = /\blang="en"/.test(part) || /^(script|style|code)$/i.test(open[1]);
+          stack.push(marks);
+          if (marks) skip++;
+        } else if (close) {
+          if (stack.pop()) skip--;
+        }
+        continue;
+      }
+      if (skip > 0 || !/[A-Za-z]/.test(part)) continue;
+      parts[i] = part.replace(/(?<![&#A-Za-z0-9])[A-Za-z][A-Za-z0-9]*(?:[.+\-][A-Za-z0-9]+)*(?:[ ][A-Za-z0-9]+(?:[.+\-][A-Za-z0-9]+)*)*/g, (w) => `<span lang="en" dir="ltr">${w}</span>`);
+    }
+    html = head + parts.join('');
+
+    return html;
   });
 
   return {

@@ -6,14 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#6312ff" />
 
-    <title>{{ site.seoTitle }}</title>
+    <title>{% if pageTitle %}{{ pageTitle }} | {{ site.name }}{% else %}{{ site.seoTitle }}{% endif %}</title>
     <meta name="description" content="{{ site.description }}" />
     <meta name="keywords" content="{{ site.keywords }}" />
     <meta name="author" content="{{ site.author.name }}" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="robots" content="{% if permalink == '404.html' %}noindex{% else %}index, follow, max-image-preview:large, max-snippet:-1{% endif %}" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles/styles.css?v={{ buildVersion }}" />
 
     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
@@ -21,7 +20,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
     <link rel="manifest" href="/favicons/site.webmanifest" />
 
-    <link rel="canonical" href="{{ site.url }}/" />
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
     <link rel="alternate" hreflang="ar" href="{{ site.url }}/" />
     <link rel="alternate" hreflang="x-default" href="{{ site.url }}/" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -52,17 +51,23 @@
       <div class="content">
         <div class="hero">
           <h1>{{ title }}</h1>
-
+          {% if stamp %}
           <p class="stamp">{{ stamp }}</p>
+          {% endif %}
         </div>
+        {% if stamp %}
+        <!-- toc -->
+        {% endif %}
 
         {{ content | safe }}
 
-        <p class="phrase">{{ phrase }}</p>
+        {% if phrase %}<p class="phrase">{{ phrase }}</p>{% endif %}
       </div>
     </main>
 
     {% include "footer.njk" %}
+
+    <div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
 
     <script src="/scripts/script.js?v={{ buildVersion }}"></script>
   </body>
