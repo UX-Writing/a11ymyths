@@ -332,6 +332,11 @@ footer p {
   margin: 0.5rem 0;
 }
 
+footer .footer-credit {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+}
+
 /* ===== أدوات إمكانية الوصول ===== */
 .visually-hidden {
   clip: rect(0 0 0 0);
