@@ -59,6 +59,9 @@ function structuredData(myths, date) {
 }
 
 module.exports = function (config) {
+  // رقم إصدار يتغيّر مع كل بناء حتى لا يعرض المتصفح ملفات قديمة محفوظة
+  config.addGlobalData('buildVersion', () => Date.now().toString(36));
+
   config.addFilter('isoDate', (d) => new Date(d).toISOString().slice(0, 10));
 
   config.addTransform('structured-data', function (content) {
