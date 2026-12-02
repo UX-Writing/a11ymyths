@@ -1,0 +1,16 @@
+{
+  "url": "https://a11ymyths.uxwritingar.com",
+  "name": "خرافات إمكانية الوصول",
+  "seoTitle": "خرافات إمكانية الوصول: 22 خرافة شائعة وتصحيحها",
+  "description": "22 خرافة شائعة عن إمكانية الوصول الرقمي وتصحيح كل منها بالأدلة والمصادر، باللغة العربية. نسخة معرّبة من مشروع Accessibility Myths.",
+  "keywords": "إمكانية الوصول, الوصول الرقمي, ذوي الإعاقة, WCAG, ARIA, قارئ الشاشة, تجربة المستخدم, خرافات إمكانية الوصول",
+  "author": { "name": "سيرجي كريجر", "nameEn": "Sergei Kriger", "url": "https://www.sergeikriger.com/" },
+  "original": { "name": "Accessibility Myths", "url": "https://github.com/sergeicodes/a11ymyths" },
+  "publisher": {
+    "name": "منصّة كتابة تجربة المستخدم بالعربية",
+    "alternateName": "UX Writing بالعربية",
+    "url": "https://uxwritingar.com",
+    "logo": "https://a11ymyths.uxwritingar.com/images/uxwritingar-logo.png"
+  },
+  "repo": "https://github.com/UX-Writing/a11ymyths"
+}
