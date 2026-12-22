@@ -76,7 +76,7 @@ module.exports = function (config) {
     if (this.page.outputPath !== 'dist/index.html' && !String(this.page.outputPath).endsWith('/index.html')) return content;
     const myths = extractMyths(content);
     if (!myths.length) return content;
-    const json = JSON.stringify(structuredData(myths, new Date().toISOString().slice(0, 10)), null, 2).replace(/</g, '\\u003c');
+    const json = JSON.stringify(structuredData(myths, new Date(this.page.date).toISOString().slice(0, 10)), null, 2).replace(/</g, '\\u003c');
     return content.replace('</head>', `    <script type="application/ld+json">\n${json}\n    </script>\n  </head>`);
   });
 

@@ -1,10 +1,12 @@
 ---
 title: بيان إمكانية الوصول
 pageTitle: بيان إمكانية الوصول
+pageDescription: كيف جعلنا موقع خرافات إمكانية الوصول قابلًا للوصول وفق إرشادات WCAG 2.2 بالمستوى AA، وكيف فحصناه، وقيوده المعروفة، وطريقة الإبلاغ عن مشكلة.
 permalink: accessibility/index.html
 layout: page.njk
 date: git Last Modified
-eleventyExcludeFromCollections: true
+lastChecked: 2026-12-02
+tags: page
 ---
 
 <div class="prose">
@@ -27,7 +29,7 @@ eleventyExcludeFromCollections: true
   <h2>كيف فحصنا الموقع</h2>
   <p>
     فحصنا الموقع بأداة axe الآلية، وفحصناه يدويًا بلوحة المفاتيح وعند التكبير. آخر فحص كان في
-    <time datetime="{{ page.date | isoDate }}">{{ page.date | arDate }}</time>.
+    <time datetime="{{ lastChecked | isoDate }}">{{ lastChecked | arDate }}</time>.
   </p>
 
   <h2>قيود معروفة</h2>

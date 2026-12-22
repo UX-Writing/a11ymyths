@@ -3,18 +3,11 @@ permalink: sitemap.xml
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- for item in collections.page %}
   <url>
-    <loc>{{ site.url }}/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="{{ site.url }}/" />
-    <lastmod>{{ page.date | isoDate }}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <loc>{{ site.url }}{{ item.url }}</loc>
+    <lastmod>{{ item.date | isoDate }}</lastmod>
   </url>
-  <url>
-    <loc>{{ site.url }}/accessibility/</loc>
-    <lastmod>{{ page.date | isoDate }}</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+  {%- endfor %}
 </urlset>

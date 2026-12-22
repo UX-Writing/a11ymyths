@@ -6,8 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#6312ff" />
 
-    <title>{% if pageTitle %}{{ pageTitle }} | {{ site.name }}{% else %}{{ site.seoTitle }}{% endif %}</title>
-    <meta name="description" content="{{ site.description }}" />
+    {% set metaTitle %}{% if pageTitle %}{{ pageTitle }} | {{ site.name }}{% else %}{{ site.seoTitle }}{% endif %}{% endset %}
+    {% set metaDescription = pageDescription or site.description %}
+    <title>{{ metaTitle }}</title>
+    <meta name="description" content="{{ metaDescription }}" />
     <meta name="keywords" content="{{ site.keywords }}" />
     <meta name="author" content="{{ site.publisher.alternateName }}" />
     <meta name="robots" content="{% if permalink == '404.html' %}noindex{% else %}index, follow, max-image-preview:large, max-snippet:-1{% endif %}" />
@@ -21,20 +23,22 @@
     <link rel="manifest" href="/favicons/site.webmanifest" />
 
     <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
-    <link rel="alternate" hreflang="ar" href="{{ site.url }}/" />
-    <link rel="alternate" hreflang="x-default" href="{{ site.url }}/" />
+    <link rel="alternate" hreflang="ar" href="{{ site.url }}{{ page.url }}" />
+    <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.url }}" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
 
-    <meta property="og:type" content="article" />
+    <meta property="og:type" content="{% if pageTitle %}website{% else %}article{% endif %}" />
     <meta property="og:site_name" content="{{ site.publisher.name }}" />
     <meta property="og:locale" content="ar_AR" />
-    <meta property="og:title" content="{{ site.seoTitle }}" />
-    <meta property="og:description" content="{{ site.description }}" />
-    <meta property="og:url" content="{{ site.url }}/" />
+    <meta property="og:title" content="{{ metaTitle }}" />
+    <meta property="og:description" content="{{ metaDescription }}" />
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    {% if not pageTitle %}
     <meta property="article:published_time" content="{{ site.published }}" />
     <meta property="article:modified_time" content="{{ page.date | isoDate }}" />
     <meta property="article:author" content="{{ site.publisher.url }}" />
+    {% endif %}
     <meta property="og:image" content="{{ site.url }}/images/og-image.png?v=2" />
     <meta property="og:image:width" content="1080" />
     <meta property="og:image:height" content="564" />
@@ -42,8 +46,8 @@
     <meta property="og:image:alt" content="شعار «UX بالعربية» وعنوان «خرافات إمكانية الوصول» بجانب رسم لقبعة ساحر وعصا سحرية" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="{{ site.seoTitle }}" />
-    <meta name="twitter:description" content="{{ site.description }}" />
+    <meta name="twitter:title" content="{{ metaTitle }}" />
+    <meta name="twitter:description" content="{{ metaDescription }}" />
     <meta name="twitter:image" content="{{ site.url }}/images/og-image.png?v=2" />
     <meta name="twitter:image:alt" content="شعار «UX بالعربية» وعنوان «خرافات إمكانية الوصول» بجانب رسم لقبعة ساحر وعصا سحرية" />
   </head>
@@ -56,6 +60,7 @@
       <div class="content content-wide">
         <div class="hero">
           <h1>{{ title }}</h1>
+          {% if intro %}<p class="intro">{{ intro }}</p>{% endif %}
           <p class="stamp">{{ stamp }}</p>
         </div>
 
