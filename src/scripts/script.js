@@ -87,14 +87,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // زر «نسخ رابط الخرافة» في كل بطاقة (يظهر فقط إن كان المتصفح يدعم النسخ)
-  if (!navigator.clipboard) return;
+  // أسفل كل بطاقة: زر «نسخ رابط الخرافة» (إن كان المتصفح يدعم النسخ)، ورابط العودة إلى القائمة على الجوال
   document.querySelectorAll('.myth').forEach((myth) => {
     const title = myth.querySelector('.myth-title').textContent.trim();
+    const actions = document.createElement('div');
+    actions.className = 'myth-actions';
+    if (navigator.clipboard) actions.appendChild(createCopyButton(myth, title));
+    if (toc) actions.appendChild(createBackLink());
+    myth.appendChild(actions);
+  });
+
+  function createCopyButton(myth, title) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-link';
     button.innerHTML = 'نسخ رابط الخرافة<span class="visually-hidden">: ' + title + '</span>';
+    let resetTimer;
     button.addEventListener('click', async () => {
       const url = location.origin + location.pathname + '#' + myth.id;
       try {
@@ -102,14 +110,33 @@ document.addEventListener('DOMContentLoaded', () => {
         status.textContent = '';
         setTimeout(() => (status.textContent = 'تم نسخ رابط الخرافة'), 50);
         button.classList.add('copied');
-        setTimeout(() => button.classList.remove('copied'), 2000);
+        button.firstChild.textContent = 'نُسخ الرابط';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          button.classList.remove('copied');
+          button.firstChild.textContent = 'نسخ رابط الخرافة';
+        }, 2000);
       } catch (err) {
         status.textContent = 'تعذّر نسخ الرابط. انسخه من شريط العنوان: ' + url;
       }
     });
-    const actions = document.createElement('div');
-    actions.className = 'myth-actions';
-    actions.appendChild(button);
-    myth.appendChild(actions);
-  });
+    return button;
+  }
+
+  function createBackLink() {
+    const link = document.createElement('a');
+    link.href = '#toc-title';
+    link.className = 'back-to-toc';
+    link.textContent = 'العودة إلى القائمة';
+    link.addEventListener('click', (e) => {
+      const toggle = toc.querySelector('.toc-toggle');
+      if (!toggle) return;
+      // فتح القائمة ونقل التركيز إليها
+      e.preventDefault();
+      if (toggle.getAttribute('aria-expanded') === 'false') toggle.click();
+      toggle.focus({ preventScroll: true });
+      toc.scrollIntoView();
+    });
+    return link;
+  }
 });
