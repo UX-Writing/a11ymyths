@@ -136,7 +136,7 @@ module.exports = function (config) {
     // داخل المحتوى الرئيسي فقط، فروابط التذييل معروفة ولا تحتاج تنبيهًا
     html = html.replace(/<main\b[\s\S]*?<\/main>/, (main) => main.replace(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/g, (match, attrs, inner) => {
       const href = (attrs.match(/href="([^"]+)"/) || [])[1] || '';
-      if (!/^https?:\/\//.test(href) || /uxwritingar\.com/.test(href) || /hreflang=/.test(attrs)) return match;
+      if (!/^https?:\/\//.test(href) || /uxwritingar\.com/.test(href) || /hreflang=/.test(attrs) || /class="share-link"/.test(attrs)) return match;
       return `<a${attrs} hreflang="en">${inner.replace(/\s+$/, '')} <span class="link-lang" lang="ar" dir="rtl">(بالإنجليزية)</span></a>`;
     }));
 

@@ -87,7 +87,12 @@
           <div class="myths">
             {{ content | safe }}
 
-            {% if phrase %}<p class="phrase">{{ phrase }}</p>{% endif %}
+            {% if phrase %}
+            <div class="share">
+              <p class="phrase" id="share-title">{{ phrase }}</p>
+              {% include "share.njk" %}
+            </div>
+            {% endif %}
           </div>
         </div>
       </div>
