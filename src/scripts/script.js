@@ -87,10 +87,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // زر «نسخ رابط الخرافة» في كل بطاقة (يظهر فقط إن كان المتصفح يدعم النسخ)
-  if (!navigator.clipboard) return;
+  // أسفل كل بطاقة: زر «نسخ رابط الخرافة» (إن كان المتصفح يدعم النسخ)، ورابط العودة إلى القائمة على الجوال
   document.querySelectorAll('.myth').forEach((myth) => {
     const title = myth.querySelector('.myth-title').textContent.trim();
+    const actions = document.createElement('div');
+    actions.className = 'myth-actions';
+    if (navigator.clipboard) actions.appendChild(createCopyButton(myth, title));
+    if (toc) actions.appendChild(createBackLink());
+    myth.appendChild(actions);
+  });
+
+  function createCopyButton(myth, title) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-link';
@@ -113,9 +120,23 @@ document.addEventListener('DOMContentLoaded', () => {
         status.textContent = 'تعذّر نسخ الرابط. انسخه من شريط العنوان: ' + url;
       }
     });
-    const actions = document.createElement('div');
-    actions.className = 'myth-actions';
-    actions.appendChild(button);
-    myth.appendChild(actions);
-  });
+    return button;
+  }
+
+  function createBackLink() {
+    const link = document.createElement('a');
+    link.href = '#toc-title';
+    link.className = 'back-to-toc';
+    link.textContent = 'العودة إلى القائمة';
+    link.addEventListener('click', (e) => {
+      const toggle = toc.querySelector('.toc-toggle');
+      if (!toggle) return;
+      // فتح القائمة ونقل التركيز إليها
+      e.preventDefault();
+      if (toggle.getAttribute('aria-expanded') === 'false') toggle.click();
+      toggle.focus({ preventScroll: true });
+      toc.scrollIntoView();
+    });
+    return link;
+  }
 });

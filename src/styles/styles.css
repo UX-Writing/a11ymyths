@@ -253,6 +253,11 @@ h1 {
 }
 
 .myth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
   margin-top: 1.25rem;
   padding-top: 1rem;
   border-top: 1px solid var(--color-border);
@@ -269,6 +274,20 @@ h1 {
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+.back-to-toc {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.95rem;
+}
+
+/* القائمة ثابتة بجانب المحتوى على الشاشات الواسعة، فلا حاجة إلى رابط العودة */
+@media only screen and (min-width: 1024px) {
+  .back-to-toc {
+    display: none;
+  }
 }
 
 .copy-link:hover {
