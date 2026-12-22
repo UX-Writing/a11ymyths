@@ -275,6 +275,11 @@ h1 {
   margin: 0 0 1rem;
 }
 
+/* روابط الشرح الموسّع ومقالات المدونة داخل بطاقة الخرافة */
+.myth-more {
+  margin: 0 0 1rem;
+}
+
 strong {
   font-weight: 700;
 }
@@ -509,7 +514,7 @@ main:focus {
   box-shadow: inset -3px 0 0 var(--color-primary); /* شريط على اليمين في RTL */
 }
 
-/* ===== صفحات النص (بيان إمكانية الوصول و404) ===== */
+/* ===== صفحات النص (بيان إمكانية الوصول والخرافات الموسّعة و404) ===== */
 .prose {
   margin-bottom: 3rem;
 }
@@ -519,12 +524,43 @@ main:focus {
   font-size: 1.5rem;
 }
 
-.prose ul {
+.prose ul,
+.prose ol {
   padding-inline-start: 1.5rem;
 }
 
 .prose li {
   margin: 0.4rem 0;
+}
+
+.prose table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  font-size: 0.95rem;
+}
+
+.prose caption {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  text-align: start;
+}
+
+.prose th,
+.prose td {
+  padding: 0.6rem;
+  border: 1px solid var(--color-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.prose thead th {
+  background: var(--color-primary-tint);
+}
+
+.prose tbody th {
+  font-weight: 600;
 }
 
 .not-found {
