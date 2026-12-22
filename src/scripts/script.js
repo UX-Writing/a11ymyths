@@ -95,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     button.type = 'button';
     button.className = 'copy-link';
     button.innerHTML = 'نسخ رابط الخرافة<span class="visually-hidden">: ' + title + '</span>';
+    let resetTimer;
     button.addEventListener('click', async () => {
       const url = location.origin + location.pathname + '#' + myth.id;
       try {
@@ -102,7 +103,12 @@ document.addEventListener('DOMContentLoaded', () => {
         status.textContent = '';
         setTimeout(() => (status.textContent = 'تم نسخ رابط الخرافة'), 50);
         button.classList.add('copied');
-        setTimeout(() => button.classList.remove('copied'), 2000);
+        button.firstChild.textContent = 'نُسخ الرابط';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          button.classList.remove('copied');
+          button.firstChild.textContent = 'نسخ رابط الخرافة';
+        }, 2000);
       } catch (err) {
         status.textContent = 'تعذّر نسخ الرابط. انسخه من شريط العنوان: ' + url;
       }
