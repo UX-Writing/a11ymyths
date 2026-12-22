@@ -347,11 +347,51 @@ button:focus-visible,
   font-weight: 400;
 }
 
-.phrase {
-  text-align: center;
+/* ===== مشاركة الموقع ===== */
+.share {
   margin: 3rem 0;
+  text-align: center;
+}
+
+.phrase {
+  margin: 0 0 1rem;
   font-size: 1.25rem;
   font-weight: 700;
+}
+
+.share-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+
+.share-link:hover {
+  background: var(--color-primary-tint);
+}
+
+.share-link:focus-visible {
+  border-radius: var(--radius);
+}
+
+.share-link svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
 }
 
 /* ===== التذييل ===== */
@@ -703,6 +743,7 @@ main:focus {
   .skip-link,
   .toc,
   .myth-actions,
+  .share,
   footer a[href^='/accessibility'] {
     display: none;
   }
